@@ -1,0 +1,308 @@
+{
+  "bifrost": {
+    "images": [
+      {
+        "canonical_ref": "maximhq/bifrost:v2.9.2",
+        "component": "bifrost",
+        "digest": "sha256:1d0a243bf1d1c3e52c4673e0b8a0fca937774c3172e46023d1b5865cde76352e",
+        "digest_verified": true,
+        "image_ref": "maximhq/bifrost@sha256:1d0a243bf1d1c3e52c4673e0b8a0fca937774c3172e46023d1b5865cde76352e",
+        "name": "Bifrost",
+        "pinned_by_digest": true,
+        "resolved_repo_digests": [
+          "maximhq/bifrost@sha256:1d0a243bf1d1c3e52c4673e0b8a0fca937774c3172e46023d1b5865cde76352e"
+        ],
+        "version": "v2.9.2"
+      }
+    ],
+    "name": "Bifrost",
+    "scenarios": [
+      "openai_nonstream_early",
+      "openai_nonstream_late",
+      "openai_stream_mid",
+      "control_complete_nonstream",
+      "control_complete_stream",
+      "anthropic_nonstream_early",
+      "anthropic_stream_mid"
+    ],
+    "variants": [
+      "default"
+    ],
+    "version": "v2.9.2"
+  },
+  "envoy": {
+    "images": [
+      {
+        "canonical_ref": "envoyproxy/envoy:v1.35.13",
+        "component": "envoy",
+        "digest": "sha256:a707c3821b4cecb5db43d8e86e983e0f57b81010fefbabc01feeb071fb8cc08e",
+        "digest_verified": true,
+        "image_ref": "envoyproxy/envoy@sha256:a707c3821b4cecb5db43d8e86e983e0f57b81010fefbabc01feeb071fb8cc08e",
+        "name": "Envoy",
+        "pinned_by_digest": true,
+        "resolved_repo_digests": [
+          "envoyproxy/envoy@sha256:a707c3821b4cecb5db43d8e86e983e0f57b81010fefbabc01feeb071fb8cc08e"
+        ],
+        "version": "v1.35.13"
+      }
+    ],
+    "name": "Envoy",
+    "scenarios": [
+      "openai_nonstream_early",
+      "openai_nonstream_late",
+      "openai_stream_mid",
+      "control_complete_nonstream",
+      "control_complete_stream",
+      "anthropic_nonstream_early",
+      "anthropic_stream_mid"
+    ],
+    "variants": [
+      "default"
+    ],
+    "version": "v1.35.13"
+  },
+  "envoy_to_litellm": {
+    "images": [
+      {
+        "canonical_ref": "envoyproxy/envoy:v1.35.13",
+        "component": "envoy",
+        "digest": "sha256:a707c3821b4cecb5db43d8e86e983e0f57b81010fefbabc01feeb071fb8cc08e",
+        "digest_verified": true,
+        "image_ref": "envoyproxy/envoy@sha256:a707c3821b4cecb5db43d8e86e983e0f57b81010fefbabc01feeb071fb8cc08e",
+        "name": "Envoy",
+        "pinned_by_digest": true,
+        "resolved_repo_digests": [
+          "envoyproxy/envoy@sha256:a707c3821b4cecb5db43d8e86e983e0f57b81010fefbabc01feeb071fb8cc08e"
+        ],
+        "version": "v1.35.13"
+      },
+      {
+        "canonical_ref": "litellm/litellm:1.113.2",
+        "component": "litellm",
+        "digest": "sha256:c4f105ce8091b5db83d35af2a6774002e446ee72b5969761be475cb9f096993a",
+        "digest_verified": true,
+        "image_ref": "mirror.gcr.io/litellm/litellm@sha256:c4f105ce8091b5db83d35af2a6774002e446ee72b5969761be475cb9f096993a",
+        "name": "LiteLLM",
+        "pinned_by_digest": true,
+        "resolved_repo_digests": [
+          "mirror.gcr.io/litellm/litellm@sha256:c4f105ce8091b5db83d35af2a6774002e446ee72b5969761be475cb9f096993a"
+        ],
+        "version": "1.113.2"
+      }
+    ],
+    "name": "Envoy -> LiteLLM",
+    "scenarios": [
+      "openai_nonstream_early",
+      "openai_nonstream_late",
+      "openai_stream_mid",
+      "control_complete_nonstream",
+      "control_complete_stream",
+      "anthropic_nonstream_early",
+      "anthropic_stream_mid"
+    ],
+    "variants": [
+      "stock_backend"
+    ],
+    "version": "Envoy v1.35.13 -> LiteLLM 1.113.2"
+  },
+  "litellm": {
+    "images": [
+      {
+        "canonical_ref": "litellm/litellm:1.113.2",
+        "component": "litellm",
+        "digest": "sha256:c4f105ce8091b5db83d35af2a6774002e446ee72b5969761be475cb9f096993a",
+        "digest_verified": true,
+        "image_ref": "mirror.gcr.io/litellm/litellm@sha256:c4f105ce8091b5db83d35af2a6774002e446ee72b5969761be475cb9f096993a",
+        "name": "LiteLLM",
+        "pinned_by_digest": true,
+        "resolved_repo_digests": [
+          "mirror.gcr.io/litellm/litellm@sha256:c4f105ce8091b5db83d35af2a6774002e446ee72b5969761be475cb9f096993a"
+        ],
+        "version": "1.113.2"
+      }
+    ],
+    "name": "LiteLLM",
+    "scenarios": [
+      "openai_nonstream_early",
+      "openai_nonstream_late",
+      "openai_stream_mid",
+      "control_complete_nonstream",
+      "control_complete_stream",
+      "anthropic_nonstream_early",
+      "anthropic_stream_mid"
+    ],
+    "variants": [
+      "stock",
+      "cancel_on_disconnect_true"
+    ],
+    "version": "1.113.2"
+  },
+  "mlflow": {
+    "images": [
+      {
+        "canonical_ref": "ghcr.io/mlflow/mlflow:v3.16.0",
+        "component": "mlflow",
+        "digest": "sha256:470607da2a70fa38724d3d7db0a54a78b50fac708f7291bfebe1935fa95259ae",
+        "digest_verified": true,
+        "image_ref": "ghcr.io/mlflow/mlflow@sha256:470607da2a70fa38724d3d7db0a54a78b50fac708f7291bfebe1935fa95259ae",
+        "name": "MLflow AI Gateway",
+        "pinned_by_digest": true,
+        "resolved_repo_digests": [
+          "ghcr.io/mlflow/mlflow@sha256:470607da2a70fa38724d3d7db0a54a78b50fac708f7291bfebe1935fa95259ae"
+        ],
+        "version": "3.16.0"
+      }
+    ],
+    "name": "MLflow AI Gateway",
+    "scenarios": [
+      "openai_nonstream_early",
+      "openai_nonstream_late",
+      "openai_stream_mid",
+      "control_complete_nonstream",
+      "control_complete_stream",
+      "anthropic_nonstream_early",
+      "anthropic_stream_mid"
+    ],
+    "variants": [
+      "default"
+    ],
+    "version": "3.16.0"
+  },
+  "nginx": {
+    "images": [
+      {
+        "canonical_ref": "nginx:1.30.9",
+        "component": "nginx",
+        "digest": "sha256:3365b0811db5367912f2591c660ec6b4ec3795f3a9e02f675104d1bd25bbb652",
+        "digest_verified": true,
+        "image_ref": "mirror.gcr.io/library/nginx@sha256:3365b0811db5367912f2591c660ec6b4ec3795f3a9e02f675104d1bd25bbb652",
+        "name": "nginx",
+        "pinned_by_digest": true,
+        "resolved_repo_digests": [
+          "mirror.gcr.io/library/nginx@sha256:3365b0811db5367912f2591c660ec6b4ec3795f3a9e02f675104d1bd25bbb652"
+        ],
+        "version": "1.30.9"
+      }
+    ],
+    "name": "nginx",
+    "scenarios": [
+      "openai_nonstream_early",
+      "openai_nonstream_late",
+      "openai_stream_mid",
+      "control_complete_nonstream",
+      "control_complete_stream",
+      "anthropic_nonstream_early",
+      "anthropic_stream_mid"
+    ],
+    "variants": [
+      "default"
+    ],
+    "version": "1.30.9"
+  },
+  "nginx_to_mlflow": {
+    "images": [
+      {
+        "canonical_ref": "nginx:1.30.9",
+        "component": "nginx",
+        "digest": "sha256:3365b0811db5367912f2591c660ec6b4ec3795f3a9e02f675104d1bd25bbb652",
+        "digest_verified": true,
+        "image_ref": "mirror.gcr.io/library/nginx@sha256:3365b0811db5367912f2591c660ec6b4ec3795f3a9e02f675104d1bd25bbb652",
+        "name": "nginx",
+        "pinned_by_digest": true,
+        "resolved_repo_digests": [
+          "mirror.gcr.io/library/nginx@sha256:3365b0811db5367912f2591c660ec6b4ec3795f3a9e02f675104d1bd25bbb652"
+        ],
+        "version": "1.30.9"
+      },
+      {
+        "canonical_ref": "ghcr.io/mlflow/mlflow:v3.16.0",
+        "component": "mlflow",
+        "digest": "sha256:470607da2a70fa38724d3d7db0a54a78b50fac708f7291bfebe1935fa95259ae",
+        "digest_verified": true,
+        "image_ref": "ghcr.io/mlflow/mlflow@sha256:470607da2a70fa38724d3d7db0a54a78b50fac708f7291bfebe1935fa95259ae",
+        "name": "MLflow AI Gateway",
+        "pinned_by_digest": true,
+        "resolved_repo_digests": [
+          "ghcr.io/mlflow/mlflow@sha256:470607da2a70fa38724d3d7db0a54a78b50fac708f7291bfebe1935fa95259ae"
+        ],
+        "version": "3.16.0"
+      }
+    ],
+    "name": "nginx -> MLflow",
+    "scenarios": [
+      "openai_nonstream_early",
+      "openai_nonstream_late",
+      "openai_stream_mid",
+      "control_complete_nonstream",
+      "control_complete_stream",
+      "anthropic_nonstream_early",
+      "anthropic_stream_mid"
+    ],
+    "variants": [
+      "default"
+    ],
+    "version": "nginx 1.30.9 -> MLflow 3.16.0"
+  },
+  "portkey": {
+    "images": [
+      {
+        "canonical_ref": "portkeyai/gateway:1.15.2",
+        "component": "portkey",
+        "digest": "sha256:97f094d9c8a764cbfaa2a7138c0017b247ca923bb06db1b4c13b7f8a33b5200d",
+        "digest_verified": true,
+        "image_ref": "portkeyai/gateway@sha256:97f094d9c8a764cbfaa2a7138c0017b247ca923bb06db1b4c13b7f8a33b5200d",
+        "name": "Portkey Gateway",
+        "pinned_by_digest": true,
+        "resolved_repo_digests": [
+          "portkeyai/gateway@sha256:97f094d9c8a764cbfaa2a7138c0017b247ca923bb06db1b4c13b7f8a33b5200d"
+        ],
+        "version": "1.15.2"
+      }
+    ],
+    "name": "Portkey Gateway",
+    "scenarios": [
+      "openai_nonstream_early",
+      "openai_nonstream_late",
+      "openai_stream_mid",
+      "control_complete_nonstream",
+      "control_complete_stream",
+      "anthropic_nonstream_early",
+      "anthropic_stream_mid"
+    ],
+    "variants": [
+      "default"
+    ],
+    "version": "1.15.2"
+  },
+  "traefik": {
+    "images": [
+      {
+        "canonical_ref": "traefik:v3.8.3",
+        "component": "traefik",
+        "digest": "sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09",
+        "digest_verified": true,
+        "image_ref": "mirror.gcr.io/library/traefik@sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09",
+        "name": "Traefik",
+        "pinned_by_digest": true,
+        "resolved_repo_digests": [
+          "mirror.gcr.io/library/traefik@sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09"
+        ],
+        "version": "v3.8.3"
+      }
+    ],
+    "name": "Traefik",
+    "scenarios": [
+      "openai_nonstream_early",
+      "openai_nonstream_late",
+      "openai_stream_mid",
+      "control_complete_nonstream",
+      "control_complete_stream",
+      "anthropic_nonstream_early",
+      "anthropic_stream_mid"
+    ],
+    "variants": [
+      "default"
+    ],
+    "version": "v3.8.3"
+  }
+}

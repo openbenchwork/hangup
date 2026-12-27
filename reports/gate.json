@@ -1,0 +1,192 @@
+{
+  "all_success_passed": true,
+  "criteria": [
+    {
+      "description": ">=6 targets pinned by digest, >=150 target-scenario results",
+      "id": "S1",
+      "observed": {
+        "required_results": 150,
+        "required_targets": 6,
+        "target_ids": [
+          "bifrost",
+          "envoy",
+          "envoy_to_litellm",
+          "litellm",
+          "mlflow",
+          "nginx",
+          "nginx_to_mlflow",
+          "portkey",
+          "traefik"
+        ],
+        "target_scenario_results": 350,
+        "targets": 9
+      },
+      "passed": true,
+      "threshold": {
+        "target_scenario_results": ">=150",
+        "targets_pinned_by_digest": ">=6"
+      }
+    },
+    {
+      "description": "both cited bugs reproduced (LiteLLM 1.113.2, MLflow 3.16.0)",
+      "id": "S2",
+      "observed": {
+        "cited_reproduced": 2,
+        "details": {
+          "litellm": {
+            "nonstream_early_majority": "LEAK",
+            "nonstream_late_majority": "LEAK",
+            "repeats": {
+              "early": 5,
+              "late": 5,
+              "stream": 5
+            },
+            "reproduced": true,
+            "stream_mid_majority": "CANCELLED"
+          },
+          "mlflow": {
+            "nonstream_early_majority": "LEAK",
+            "nonstream_late_majority": "LEAK",
+            "repeats": {
+              "early": 5,
+              "late": 5,
+              "stream": 5
+            },
+            "reproduced": true,
+            "stream_mid_majority": "CANCELLED"
+          }
+        },
+        "litellm_1.113.2": true,
+        "litellm_version": "1.113.2",
+        "mlflow_3.16.0": true,
+        "mlflow_version": "3.16.0"
+      },
+      "passed": true,
+      "threshold": {
+        "cited_reproduced": 2
+      }
+    },
+    {
+      "description": "LiteLLM cancel_on_disconnect:true flips verdict",
+      "id": "S3",
+      "observed": {
+        "fix_flip": true,
+        "fixed_cancel_on_disconnect_true": {
+          "openai_nonstream_early": "CANCELLED",
+          "openai_nonstream_late": "CANCELLED"
+        },
+        "stock_cancel_on_disconnect_false": {
+          "openai_nonstream_early": "LEAK",
+          "openai_nonstream_late": "LEAK"
+        }
+      },
+      "passed": true,
+      "threshold": {
+        "fix_flip": true
+      }
+    },
+    {
+      "description": "0 misclassifications in >=50 direct-to-upstream controls",
+      "id": "S4",
+      "observed": {
+        "control_errors": 0,
+        "controls": 60,
+        "error_details": [],
+        "max_tokens_after_hangup_in_controls": 1,
+        "required_controls": 50
+      },
+      "passed": true,
+      "threshold": {
+        "control_errors": 0,
+        "controls": ">=50"
+      }
+    },
+    {
+      "description": ">=98% identical verdicts over 5 repeats",
+      "id": "S5",
+      "observed": {
+        "all_groups_have_5_repeats": true,
+        "groups": 70,
+        "groups_with_ties": [],
+        "identical_to_majority": 350,
+        "instability": 0.0,
+        "mixed_groups": [],
+        "stability": 1.0,
+        "verdicts_total": 350
+      },
+      "passed": true,
+      "threshold": {
+        "repeats_per_group": 5,
+        "stability": ">=0.98"
+      }
+    },
+    {
+      "description": "peak memory <=8 GB",
+      "id": "S6",
+      "observed": {
+        "limit_bytes": 8589934592,
+        "limit_gib": 8.0,
+        "method": "max over 100ms samples of sum(cgroup v2 memory.current of active hangup target containers) + runner process RSS",
+        "peak_bytes": 2497388544,
+        "peak_gib": 2.3259,
+        "samples": 6116
+      },
+      "passed": true,
+      "threshold": {
+        "peak_bytes": "<= 8589934592"
+      }
+    }
+  ],
+  "evidence_sha256": {
+    "controls.json": "5c5216e4b70e86bc1d95952d2593d6bbe6194c84cde6a9fd37d30bf6aaf2f989",
+    "memory.json": "0e53c7b609ba1ef67c15db82ecf643352a7d3a151417434678331c407b13085a",
+    "results.json": "ff5a4392e708150744572a04e12d1d27b23ec9806680db576759d9ecf68842c2",
+    "run.json": "6c733df21cff7882d0528a90caa8a1a2c6e1e9fcdae59fe4de18e676329088fd",
+    "targets.json": "ec0dc495645b55f1744285a5286b937408739a670cd75fab1c5034569ff32e06"
+  },
+  "gate_passed": true,
+  "gate_version": "1",
+  "generated_at": "2026-12-27T19:21:18Z",
+  "kill_criteria": [
+    {
+      "description": "either cited bug fails to reproduce",
+      "id": "K1",
+      "observed": {
+        "litellm_reproduced": true,
+        "mlflow_reproduced": true
+      },
+      "triggered": false
+    },
+    {
+      "description": "instability >5%",
+      "id": "K2",
+      "observed": {
+        "instability": 0.0,
+        "stability": 1.0,
+        "threshold": ">0.05 instability"
+      },
+      "triggered": false
+    },
+    {
+      "description": "fewer than 3 targets show leak/spend mismatch",
+      "id": "K3",
+      "observed": {
+        "target_ids": [
+          "bifrost",
+          "envoy_to_litellm",
+          "litellm",
+          "mlflow",
+          "nginx_to_mlflow",
+          "portkey",
+          "traefik"
+        ],
+        "targets_with_leak_or_spend_mismatch": 7,
+        "threshold": "<3"
+      },
+      "triggered": false
+    }
+  ],
+  "kill_triggered": false,
+  "project": "hangup",
+  "run_id": "98661985"
+}
